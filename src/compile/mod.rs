@@ -220,7 +220,7 @@ impl Solc {
     /// - `~/.svm` on unix, if it exists
     /// - $XDG_DATA_HOME (~/.local/share/svm) if the svm folder does not exist.
     pub fn svm_home() -> Option<PathBuf> {
-        if let Some(home_dir) = home::home_dir() {
+        if let Some(home_dir) = dirs::home_dir() {
             let home_dot_svm = home_dir.join(".svm");
             if home_dot_svm.exists() {
                 return Some(home_dot_svm);
