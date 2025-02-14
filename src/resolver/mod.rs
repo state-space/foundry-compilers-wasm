@@ -458,7 +458,7 @@ impl Graph {
     }
 }
 
-#[cfg(feature = "svm-solc")]
+// #[cfg(feature = "svm-solc")]
 impl Graph {
     /// Consumes the nodes of the graph and returns all input files together with their appropriate
     /// version and the edges of the graph
@@ -497,6 +497,7 @@ impl Graph {
         }
 
         let versioned_nodes = self.get_input_node_versions(offline)?;
+
         let (nodes, edges) = self.split();
 
         let mut versioned_sources = HashMap::with_capacity(versioned_nodes.len());
@@ -782,12 +783,22 @@ impl<'a> Iterator for NodesIter<'a> {
 }
 
 /// Container type for solc versions and their compatible sources
-#[cfg(feature = "svm-solc")]
+// #[cfg(feature = "svm-solc")]
 #[derive(Debug)]
 pub struct VersionedSources {
     resolved_solc_include_paths: IncludePaths,
     inner: HashMap<crate::SolcVersion, Sources>,
     offline: bool,
+}
+
+impl VersionedSources {
+    pub fn get_no_svm(self) -> Result<std::collections::BTreeMap<String, Sources>>  {
+        let mut sources_by_version = std::collections::BTreeMap::new();
+        for (version, sources) in self.inner {
+            sources_by_version.insert(version.to_string(), sources);
+        }
+        Ok(sources_by_version)
+    }
 }
 
 #[cfg(feature = "svm-solc")]
@@ -913,7 +924,7 @@ impl Node {
     ///
     /// This returns an error if the file's version is invalid semver, or is not available such as
     /// 0.8.20, if the highest available version is `0.8.19`
-    #[cfg(feature = "svm-solc")]
+    // #[cfg(feature = "svm-solc")]
     fn check_available_version(
         &self,
         all_versions: &[crate::SolcVersion],
